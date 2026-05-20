@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        .portfolio{
+            padding: 40px 10%;
+            text-align: center;
+            background: #fff;
+        }
+
+        .portfolio__logo{
+            font-size: 54px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .portfolio__logo span{
+            color: #e74c3c;
+        }
+
+        .portfolio__title{
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .portfolio__description{
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .portfolio__grid{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .portfolio__item{
+            position: relative;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .portfolio__image{
+            width: 100%;
+            display: block;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+
+        .portfolio__item::after{
+            content: "Wiev project";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .portfolio__item:hover::after{
+            opacity: 1;
+        }
+
+        @media (max-width:786px) {
+            .portfolio__grid{
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="portfolio">
+        <div class="portfolio__header">
+            <div class="portfolio__logo"><span>iT</span>Live</div>
+            <h2 class="portfolio__title">Portfolio</h2>
+            <p class="portfolio__description">Failure will never overtake me if my determination to succeed is strong
+                enough.</p>
+        </div>
+
+        <div class="portfolio__grid">
+            <div class="portfolio__item">
+                <img src="r1.png" alt="" class="portfolio__image">
+                <div class="portfolio__overlay"><span>Ko`rish</span></div>
+            </div>
+            <div class="portfolio__item"><img src="r2.jpg" class="portfolio__image"></div>
+            <div class="portfolio__item"><img src="r2.jpg" class="portfolio__image"></div>
+            <div class="portfolio__item"><img src="r2.jpg" class="portfolio__image"></div>
+            <div class="portfolio__item"><img src="r2.jpg" class="portfolio__image"></div>
+            <div class="portfolio__item"><img src="r2.jpg" class="portfolio__image"></div>
+        </div>
+    </section>
+</body>
+</html>
